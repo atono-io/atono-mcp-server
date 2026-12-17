@@ -8,7 +8,7 @@ that looks right, passes review, ships, and fails weeks later.
 
 The Atono MCP server connects Claude Code, Claude Desktop, Cursor, VS Code, Copilot,
 Windsurf, and Codex directly to an [Atono](https://atono.io) workspace.
-**42 tools** for reading and writing stories, bugs, epics, subtasks, acceptance
+**41 tools** for reading and writing stories, bugs, epics, subtasks, acceptance
 criteria, and timeboxes — plus the two things that actually change output quality:
 your workspace **glossary of product concepts**, and per-item **AI context**
 (design decisions, investigations, summaries).
@@ -172,7 +172,7 @@ X_API_KEY = "YOUR_ATONO_API_KEY"
 
 ## Tools
 
-42 tools. Full reference: [docs.atono.io/docs/atono-mcp-tools](https://docs.atono.io/docs/atono-mcp-tools)
+41 tools. Full reference: [docs.atono.io/docs/atono-mcp-tools](https://docs.atono.io/docs/atono-mcp-tools)
 
 ### Setup & context
 
@@ -228,16 +228,15 @@ X_API_KEY = "YOUR_ATONO_API_KEY"
 
 ### Epics
 
-| Tool                             | Description                                                 |
-| -------------------------------- | ----------------------------------------------------------- |
-| `atono_list_epics`               | List epics, optionally filtered by title keyword            |
-| `atono_create_epic`              | Create an epic with user story statements and a description |
-| `atono_get_epic`                 | Get an epic with its user stories and ordered child stories |
-| `atono_update_epic_title`        | Rename an epic (titles must be unique)                      |
-| `atono_update_epic_description`  | Replace an epic's description in full                       |
-| `atono_update_epic_user_stories` | Replace all user story statements on an epic                |
-| `atono_add_story_to_epic`        | Add a story to an epic, or move it from another epic        |
-| `atono_remove_story_from_epic`   | Remove a story from an epic                                 |
+| Tool                           | Description                                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `atono_list_epics`             | List epics, optionally filtered by title keyword                                                 |
+| `atono_create_epic`            | Create an epic with its content sections (Goal, Why, Users, Behavior, Out of scope, Constraints) |
+| `atono_get_epic`               | Get an epic with its content sections and ordered child stories                                  |
+| `atono_update_epic_title`      | Rename an epic (titles must be unique)                                                           |
+| `atono_update_epic_content`    | Replace all of an epic's content sections in full                                                |
+| `atono_add_story_to_epic`      | Add a story to an epic, or move it from another epic                                             |
+| `atono_remove_story_from_epic` | Remove a story from an epic                                                                      |
 
 ### Attachments
 
@@ -264,10 +263,10 @@ X_API_KEY = "YOUR_ATONO_API_KEY"
 ## Agent cautions
 
 - **Always call** `atono_get_ai_context` before `atono_update_ai_context`.
-- **Some writes replace rather than append.** `atono_update_story_ac` and
-  `atono_update_epic_user_stories` replace _all_ criteria/statements. Same for
-  `atono_update_epic_description` and `atono_update_story_additional_content`.
-  Read first.
+- **Some writes replace rather than append.** `atono_update_story_ac` replaces
+  _all_ acceptance criteria, and `atono_update_epic_content` replaces _all_ six
+  epic sections (any section not passed is left empty). Same for
+  `atono_update_story_additional_content`. Read first.
 - The server reaches only the workspace the API key authenticates to. It
   exposes defined Atono actions and nothing else.
 - Treat API keys as passwords. Never commit them.
@@ -285,7 +284,7 @@ state, not a bug — it's the most common surprise, so we'd rather say it here.
 
 |                                           | Free               | Starter     | Growth      |
 | ----------------------------------------- | ------------------ | ----------- | ----------- |
-| MCP server & all 42 tools                 | ✓                  | ✓           | ✓           |
+| MCP server & all 41 tools                 | ✓                  | ✓           | ✓           |
 | Product Knowledge (Glossary + AI Context) | 30-day trial       | ✓           | ✓           |
 | Price                                     | $0, up to 25 users | $19/user/mo | $39/user/mo |
 
